@@ -1,6 +1,6 @@
-# 🌏 Multi-Protocol Routing & Network Security Lab
+# Route Redistribution Between RIPv2 and OSPF Networks with NAT/PAT and ACL
 
-**RIPv2 ↔ OSPF redistribution, PAT and ACLs, built and tested in Cisco Packet Tracer.**
+**Designed, configured and verified in Cisco Packet Tracer.**
 
 ![Cisco Packet Tracer](https://img.shields.io/badge/Cisco-Packet%20Tracer-1BA0D7?logo=cisco&logoColor=white)
 ![OSPF](https://img.shields.io/badge/Routing-OSPF%20%2B%20RIPv2-success)
@@ -67,7 +67,7 @@ The topology was built in Cisco Packet Tracer according to the diagram given in 
 | ISP to Switch3 | Fa0/0 to Fa0/1 | 200.1.1.0/24 | Copper straight-through |
 | Switch3 to Server1 | Fa0/2 to Fa0 | 200.1.1.0/24 | Copper straight-through |
 
-A cross-over cable is used between like devices (PC to router, router to router) and a straight- through cable between unlike devices (router or PC to switch). On the serial links the clock icon in the diagram marks the DCE end, so Sydney and ISP carry the clock rate while Perth is the DTE end of both links.
+A cross-over cable is used between like devices (PC to router, router to router) and a straight-through cable between unlike devices (router or PC to switch). On the serial links the clock icon in the diagram marks the DCE end, so Sydney and ISP carry the clock rate while Perth is the DTE end of both links.
 
 ### IP addressing table
 
@@ -142,9 +142,9 @@ end
 write memory
 ```
 
-- hostname Melbourne sets the device name.
-- ip address ... / no shutdown assigns the address and brings the interface up. Fa0/1 is the LAN gateway for PC1 and Fa0/0 is the link towards Perth.
-- version 2 / no auto-summary enables RIPv2, which carries subnet masks, and stops RIP summarising the /30 and /24 subnets to their classful boundaries.
+- `hostname Melbourne` sets the device name.
+- `ip address ...` / `no shutdown` assigns the address and brings the interface up. Fa0/1 is the LAN gateway for PC1 and Fa0/0 is the link towards Perth.
+- `version 2` / `no auto-summary` enables RIPv2, which carries subnet masks, and stops RIP summarising the /30 and /24 subnets to their classful boundaries.
 
 ![Figure 3: Melbourne configuration (hostname, interfaces and RIPv2)](images/fig-03.png)
 
@@ -253,8 +253,8 @@ end
 write memory
 ```
 
-- redistribute rip subnets injects the RIP-learned networks (192.168.1.0/24 and 140.108.1.0/30) into OSPF. The subnets keyword includes classless subnets.
-- redistribute ospf 1 metric 2 injects the OSPF-learned networks and the default route into RIP. RIP needs a seed metric, otherwise redistributed routes are treated as unreachable.
+- `redistribute rip subnets` injects the RIP-learned networks (192.168.1.0/24 and 140.108.1.0/30) into OSPF. The subnets keyword includes classless subnets.
+- `redistribute ospf 1 metric 2` injects the OSPF-learned networks and the default route into RIP. RIP needs a seed metric, otherwise redistributed routes are treated as unreachable.
 - No clock rate is configured on Perth because it is the DTE end of both serial links.
 
 ![Figure 7: Perth configuration (interfaces, OSPF, RIPv2 and redistribution)](images/fig-07.png)
@@ -286,7 +286,7 @@ Server1 was given a static address in the 200.1.1.0/24 network, with the ISP Fa0
 
 <p align="center"><em>Figure 10: Server1: Services > DNS, A record for www.takrim.com</em></p>
 
-The DNS server address 200.1.1.10 was also entered on PC1, PC2 and PC3 (Tasks 2, 4 and 6). The customised web page is a table-based design, because the Packet Tracer browser supports only basic HTML. It shows the student name, ID and course, the three stages of the routing design and the server status. Each PC opened the page using the name www.takrim.com, which proves that both DNS name resolution and HTTP work across the network.
+The DNS server address 200.1.1.10 was also entered on PC1, PC2 and PC3 (Tasks 2, 4 and 6). The customised web page is a table-based design, because the Packet Tracer browser supports only basic HTML. It shows the student name and course, the three stages of the routing design and the server status. Each PC opened the page using the name www.takrim.com, which proves that both DNS name resolution and HTTP work across the network.
 
 ![Figure 11: PC1 browsing to http://www.takrim.com](images/fig-11.png)
 
@@ -327,7 +327,7 @@ write memory
 ```
 
 - The topology has no real Internet link, so the default route points to Null0 to represent the Internet.
-- default-information originate makes the ISP advertise 0.0.0.0/0 into OSPF. Perth then passes it to Melbourne through the RIP redistribution.
+- `default-information originate` makes the ISP advertise 0.0.0.0/0 into OSPF. Perth then passes it to Melbourne through the RIP redistribution.
 - The OSPF log message shows the adjacency with neighbour 3.3.3.3 (Perth) reaching FULL.
 
 ![Figure 14: ISP configuration (interfaces, default route and OSPF)](images/fig-14.png)
@@ -541,7 +541,7 @@ These skills apply directly to real work. Companies that merge networks often en
 ## Repository Structure
 
 ```text
-multi-protocol-routing-lab/
+ospf-ripv2-redistribution-nat-acl/
 ├── README.md
 ├── BIT2384_Sep2026_Simulation&Reflective_TakrimNoorHamim.pkt
 ├── BIT2384_Sep2026_Simulation&Reflective_TakrimNoorHamim.pdf
